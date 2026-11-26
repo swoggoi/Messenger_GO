@@ -76,6 +76,27 @@ make migrate-up
 
 Раздел «Группы» в интерфейсе — это **групповые чаты**, а не учебная группа. Автоматического создания чата учебной группы нет.
 
+## Админские демо-формы MVP / MVC / MVVM
+
+Миграция `009_admin_roles_and_demo_notes` добавляет `users.role` и таблицу `admin_demo_notes`.
+Роль `admin` в локальной базе получает пользователь `senbay555`.
+
+Страницы (только для админа, проверка cookie + роли на сервере):
+
+- `/admin/` — панель;
+- `/admin/mvp.html` — Model — View — Presenter;
+- `/admin/mvc.html` — Model — View — Controller;
+- `/admin/mvvm.html` — Model — View — ViewModel.
+
+Админский API (требует `Authorization: Bearer` и роли `admin`):
+
+- `GET /api/v1/admin/notes?pattern=mvp|mvc|mvvm`;
+- `POST /api/v1/admin/notes` с `{pattern, title, body}`;
+- `DELETE /api/v1/admin/notes/{id}`.
+
+Ссылка «Панель бога» в настройках профиля видна только админу. `POST /api/v1/auth/logout`
+очищает cookie админских страниц; сам JWT при этом не отзывается (токен stateless).
+
 ## API (фактические контракты)
 
 - `POST /api/v1/auth/register` — `username`, `name`, `email`, `password`, `group_name` → User;

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>БипЧат — MVP</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="admin-top">
+      <div class="brand">
+        <div class="brand-mark">Б</div>
+        <div><h1>MVP</h1><p id="whoami">Проверяем доступ...</p></div>
+      </div>
+      <div class="admin-links">
+        <a href="index.html">Панель</a><a class="active" href="mvp.html">MVP</a>
+        <a href="mvc.html">MVC</a><a href="mvvm.html">MVVM</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Model — View — Presenter</h2>
+      <p>Presenter обрабатывает действия, просит Model сохранить данные и обновляет View.</p>
+      <form id="mvp-form">
+        <label for="mvp-title">Заголовок</label>
+        <input class="input" id="mvp-title" maxlength="200" required placeholder="Например: идея для чата">
+        <label for="mvp-body">Текст</label>
+        <textarea class="input" id="mvp-body" required placeholder="Что нужно сделать?"></textarea>
+        <div class="actions">
+          <button class="btn primary" type="submit">Сохранить через Presenter</button>
+          <span class="status" id="mvp-status"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Сохранённые записи</h2>
+      <p>Только для админа, данные приходят с админского API.</p>
+      <div id="mvp-list"></div>
+    </div>
+  </div>
+  <script src="common.js"></script>
+  <script src="mvp.js"></script>
+</body>
+</html>

@@ -14,6 +14,7 @@ type User struct {
 	PasswordHash string    `json:"-"`
 	AvatarURL    string    `json:"avatar_url,omitempty"`
 	GroupName    string    `json:"group_name"`
+	Role         string    `json:"role"`
 	CreatedAt    time.Time `json:"created_at"`
 }
 

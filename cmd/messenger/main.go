@@ -15,6 +15,7 @@ import (
 	"go.uber.org/zap"
 
 	"messenger/internal/core/config"
+	"messenger/internal/core/features/admin"
 	"messenger/internal/core/features/auth"
 	"messenger/internal/core/features/chats"
 	"messenger/internal/core/features/messages"
@@ -69,6 +70,7 @@ func main() {
 	messagesHandler := messages.NewHandler(messagesService)
 
 	uploadHandler := upload.NewHandler()
+	adminHandler := admin.NewHandler(pool)
 	wsHub := ws.NewHub(cfg.JWTSecret, redisClient, cfg.AllowedOrigins)
 	messagesService.SetBroadcast(wsHub.BroadcastToUsers)
 
@@ -84,9 +86,28 @@ func main() {
 
 	mux.HandleFunc("POST /api/v1/auth/register", authHandler.Register)
 	mux.HandleFunc("POST /api/v1/auth/login", authHandler.Login)
+	mux.HandleFunc("POST /api/v1/auth/logout", authHandler.Logout)
 	mux.HandleFunc("GET /ws", wsHub.ServeWS)
 
 	authMW := middleware.AuthMiddleware(cfg.JWTSecret)
+
+	// Демо-формы MVP/MVC/MVVM: API только для пользователей с ролью admin.
+	adminAPI := http.NewServeMux()
+	adminAPI.HandleFunc("GET /notes", adminHandler.ListNotes)
+	adminAPI.HandleFunc("POST /notes", adminHandler.CreateNote)
+	adminAPI.HandleFunc("DELETE /notes/{id}", adminHandler.DeleteNote)
+	mux.Handle("/api/v1/admin/", authMW(middleware.AdminMiddleware(pool)(
+		http.StripPrefix("/api/v1/admin", adminAPI),
+	)))
+
+	// Страницы /admin/ тоже доступны только админу: cookie выставляется при логине.
+	adminWebFS := http.FileServer(http.Dir("./web/admin"))
+	mux.Handle("/admin/", middleware.AdminPageGuard(cfg.JWTSecret, pool)(
+		http.StripPrefix("/admin/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Cache-Control", "no-store")
+			adminWebFS.ServeHTTP(w, r)
+		})),
+	))
 
 	mux.Handle("GET /api/v1/users/me", authMW(http.HandlerFunc(usersHandler.GetMe)))
 	mux.Handle("GET /api/v1/users/search", authMW(http.HandlerFunc(usersHandler.SearchUsers)))
