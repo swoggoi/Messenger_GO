@@ -2,7 +2,7 @@ window.AdminCommon = (function () {
   var API = '/api/v1/admin';
 
   function token() {
-    return localStorage.getItem('token') || '';
+    return localStorage.getItem('bipchat_token') || '';
   }
 
   async function request(path, options) {
@@ -16,33 +16,16 @@ window.AdminCommon = (function () {
     var data = null;
     try { data = await res.json(); } catch (e) {}
     if (!res.ok) {
-      throw new Error((data && data.error) || ('HTTP ' + res.status));
+      if (res.status === 401) {
+        localStorage.removeItem('bipchat_token');
+        localStorage.removeItem('bipchat_user');
+        window.location.replace('/login.html');
+      }
+      var message = (data && data.error) || ('HTTP ' + res.status);
+      if (message === 'invalid token') message = 'Токен недействителен, войдите снова';
+      throw new Error(message);
     }
     return data;
-  }
-
-  async function me() {
-    var res = await fetch('/api/v1/users/me', {
-      headers: { 'Authorization': 'Bearer ' + token() }
-    });
-    if (!res.ok) throw new Error('Не удалось проверить пользователя');
-    var user = await res.json();
-    if (user.role !== 'admin') {
-      window.location.replace('/login.html');
-      throw new Error('Недостаточно прав');
-    }
-    return user;
-  }
-
-  async function whoami(elementID) {
-    var el = document.getElementById(elementID);
-    if (!el) return;
-    try {
-      var user = await me();
-      el.textContent = user.name || user.username;
-    } catch (e) {
-      el.textContent = 'Доступ только для админа';
-    }
   }
 
   function notes(pattern) {
@@ -98,8 +81,6 @@ window.AdminCommon = (function () {
   }
 
   return {
-    me: me,
-    whoami: whoami,
     notes: notes,
     save: save,
     remove: remove,

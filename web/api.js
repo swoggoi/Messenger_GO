@@ -152,7 +152,7 @@
       return request('/chats/' + encodeURIComponent(chatID) + '/read', { method: 'POST' });
     },
     logout: function () {
-      // JWT остаётся stateless; запрос только очищает cookie для админских страниц.
+      // JWT остаётся stateless; запрос только очищает cookie демо-страниц.
       fetch('/api/v1/auth/logout', { method: 'POST' }).catch(function () {});
       clearAuth();
       return Promise.resolve();
