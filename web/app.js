@@ -734,6 +734,7 @@
     var preferences = readSettings();
     document.querySelectorAll('.toggle[data-setting]').forEach(function (button) {
       var key = button.getAttribute('data-setting');
+      if (key === 'compact') return;
       var enabled = isSettingEnabled(preferences, key);
       function render() {
         button.classList.toggle('on', enabled);
@@ -801,26 +802,12 @@
       }
     });
 
-    var local = readLocalProfile();
-    var localName = document.getElementById('lp-name');
-    var localEmail = document.getElementById('lp-email');
-    if (localName) localName.value = local.name || '';
-    if (localEmail) localEmail.value = local.email || '';
-    var saveLocal = document.getElementById('save-local-profile');
-    if (saveLocal) saveLocal.addEventListener('click', function () {
-      localStorage.setItem(LOCAL_PROFILE_KEY, JSON.stringify({
-        name: localName ? localName.value.trim() : '',
-        email: localEmail ? localEmail.value.trim() : ''
-      }));
-      showToast('Сохранено только в этом браузере.');
-    });
-    var resetLocal = document.getElementById('reset-local-profile');
-    if (resetLocal) resetLocal.addEventListener('click', function () {
-      localStorage.removeItem(LOCAL_PROFILE_KEY);
-      if (localName) localName.value = '';
-      if (localEmail) localEmail.value = '';
-      showToast('Локальные данные сброшены.');
-    });
+    var vm = window.BipMVVM ? window.BipMVVM.create(document) : null;
+    if (vm) {
+      vm.compact.subscribe(function (value) {
+        document.body.classList.toggle('compact', !!value);
+      });
+    }
 
     var logout = document.getElementById('logout');
     if (logout) logout.addEventListener('click', async function () {

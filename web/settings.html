@@ -36,12 +36,14 @@
             <div class="local-block">
               <h3 class="panel-subtitle">Только у вас в браузере</h3>
               <p class="sub">Эти значения не отправляются на сервер и видны только вам.</p>
-              <div class="field"><label for="lp-name">Имя, которое вижу я</label><input class="input" id="lp-name" maxlength="120" placeholder="Как вас зовут"></div>
-              <div class="field"><label for="lp-email">Почта, которую вижу я</label><input class="input" id="lp-email" type="email" maxlength="200" placeholder="Ваша почта"></div>
+              <div class="field"><label for="lp-name">Имя, которое вижу я</label><input class="input" id="lp-name" data-bind="value: displayName" maxlength="120" placeholder="Как вас зовут"></div>
+              <div class="field"><label for="lp-email">Почта, которую вижу я</label><input class="input" id="lp-email" data-bind="value: email" type="email" maxlength="200" placeholder="Ваша почта"></div>
               <div class="actions">
-                <button class="btn" id="save-local-profile" type="button">Сохранить локально</button>
-                <button class="btn" id="reset-local-profile" type="button">Сбросить</button>
+                <button class="btn" id="save-local-profile" data-bind="click: saveLocal" type="button">Сохранить локально</button>
+                <button class="btn" id="reset-local-profile" data-bind="click: resetLocal" type="button">Сбросить</button>
               </div>
+              <p class="sub">Сейчас в ViewModel: <strong data-bind="text: displayName"></strong></p>
+              <p class="sub" data-bind="text: status"></p>
             </div>
           </section>
 
@@ -77,7 +79,7 @@
             <p class="sub">Настройки сохраняются в этом браузере.</p>
             <div class="switch-row">
               <div><div class="t">Компактный режим</div><div class="d">Меньше отступов в списках и чатах</div></div>
-              <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Компактный режим" data-setting="compact"></button>
+              <button class="toggle" type="button" role="switch" aria-checked="false" aria-label="Компактный режим" data-setting="compact" data-bind="checked: compact, click: toggleCompact"></button>
             </div>
             <div class="switch-row">
               <div><div class="t">Крупный текст</div><div class="d">Увеличить размер текста интерфейса</div></div>
@@ -112,6 +114,7 @@
     </div>
   </div>
 
+  <script src="mvvm.js"></script>
   <script src="api.js"></script>
   <script src="app.js"></script>
 </body>

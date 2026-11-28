@@ -76,6 +76,12 @@ make migrate-up
 
 Раздел «Группы» в интерфейсе — это **групповые чаты**, а не учебная группа. Автоматического создания чата учебной группы нет.
 
+## Паттерны в проекте
+
+- **MVC** — бэкенд сообщений: `internal/core/features/messages/handler.go` (Controller), `service.go` и `repository.go` (Model), JSON-ответ и `web/app.js` (`renderMessage`) как View.
+- **MVP** — фронтенд чата: `web/app.js` (`initMessages`, `loadMessages`, `openChat`, отправка сообщения) как Presenter, `web/api.js` как Model, `web/messages.html` и `web/style.css` как View.
+- **MVVM** — блок «Только у вас в браузере» на `web/settings.html`: `web/mvvm.js` содержит `Observable`, `SettingsViewModel` и привязку через `data-bind`. View сам подписывается на изменения ViewModel, `localStorage` выступает Model. Для проверки в консоли доступен `window.settingsVM`.
+
 ## API (фактические контракты)
 
 - `POST /api/v1/auth/register` — `username`, `name`, `email`, `password`, `group_name` → User;
