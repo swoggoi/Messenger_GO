@@ -58,6 +58,7 @@
     }
 
     async init() {
+      AdminCommon.whoami('whoami');
       this.view.bind(this);
       await this.load();
     }

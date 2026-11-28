@@ -91,7 +91,7 @@ func main() {
 
 	authMW := middleware.AuthMiddleware(cfg.JWTSecret)
 
-	// Демо-формы MVP/MVC/MVVM.
+	// Демо-формы MVP/MVC/MVVM: API только для пользователей с ролью admin.
 	adminAPI := http.NewServeMux()
 	adminAPI.HandleFunc("GET /notes", adminHandler.ListNotes)
 	adminAPI.HandleFunc("POST /notes", adminHandler.CreateNote)
@@ -100,17 +100,13 @@ func main() {
 		http.StripPrefix("/api/v1/admin", adminAPI),
 	)))
 
+	// Страницы /admin/ тоже доступны только админу: cookie выставляется при логине.
 	adminWebFS := http.FileServer(http.Dir("./web/admin"))
-	adminWeb := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/" || r.URL.Path == "" {
-			http.Redirect(w, r, "/admin/mvp.html", http.StatusFound)
-			return
-		}
-		w.Header().Set("Cache-Control", "no-store")
-		adminWebFS.ServeHTTP(w, r)
-	})
 	mux.Handle("/admin/", middleware.AdminPageGuard(cfg.JWTSecret, pool)(
-		http.StripPrefix("/admin/", adminWeb),
+		http.StripPrefix("/admin/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Cache-Control", "no-store")
+			adminWebFS.ServeHTTP(w, r)
+		})),
 	))
 
 	mux.Handle("GET /api/v1/users/me", authMW(http.HandlerFunc(usersHandler.GetMe)))

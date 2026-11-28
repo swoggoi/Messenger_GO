@@ -21,7 +21,7 @@ func AdminMiddleware(pool *db.Pool) func(http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			userID, ok := r.Context().Value(UserIDKey).(uuid.UUID)
 			if !ok || !isAdmin(r.Context(), pool, userID) {
-				http.Error(w, `{"error":"нет доступа"}`, http.StatusForbidden)
+				http.Error(w, `{"error":"admin only"}`, http.StatusForbidden)
 				return
 			}
 			next.ServeHTTP(w, r)

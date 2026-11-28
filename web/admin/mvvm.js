@@ -64,7 +64,7 @@
 
     fillDemo() {
       this.title.set('Заметка из ViewModel');
-      this.body.set('Этот текст задан кодом ViewModel. Поле формы обновилось само.');
+      this.body.set('Этот текст задан кодом ViewModel — поле формы обновилось само.');
     }
   }
 
@@ -105,6 +105,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    AdminCommon.whoami('whoami');
     var vm = new MvvmViewModel();
     new MvvmView(vm);
     vm.load();

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MVVM</title>
+  <title>БипЧат — MVVM</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -11,33 +11,33 @@
     <div class="admin-top">
       <div class="brand">
         <div class="brand-mark">Б</div>
-        <div><h1>MVVM</h1></div>
+        <div><h1>MVVM</h1><p id="whoami">Проверяем доступ...</p></div>
       </div>
       <div class="admin-links">
-        <a href="mvp.html">MVP</a>
-        <a href="mvc.html">MVC</a>
-        <a class="active" href="mvvm.html">MVVM</a>
-        <a href="/messages.html">Назад</a>
+        <a href="index.html">Панель</a><a href="mvp.html">MVP</a>
+        <a href="mvc.html">MVC</a><a class="active" href="mvvm.html">MVVM</a>
       </div>
     </div>
 
     <div class="card">
-      <h2>Model View ViewModel</h2>
+      <h2>Model — View — ViewModel</h2>
+      <p>Поля формы привязаны к свойствам ViewModel в обе стороны: ввод меняет модель, а код может изменить поле.</p>
       <form id="mvvm-form">
-        <label for="mvvm-title">Заголовок</label>
-        <input class="input" id="mvvm-title" maxlength="200" required placeholder="Заголовок">
-        <label for="mvvm-body">Текст</label>
-        <textarea class="input" id="mvvm-body" required placeholder="Текст"></textarea>
+        <label for="mvvm-title">Заголовок (связан с VM)</label>
+        <input class="input" id="mvvm-title" maxlength="200" required placeholder="Например: задача на неделю">
+        <label for="mvvm-body">Текст (связан с VM)</label>
+        <textarea class="input" id="mvvm-body" required placeholder="Что нужно сделать?"></textarea>
         <div class="actions">
           <button class="btn primary" type="submit">Сохранить</button>
-          <button class="btn" id="mvvm-fill" type="button">Заполнить</button>
+          <button class="btn" id="mvvm-fill" type="button">Заполнить из ViewModel</button>
           <span class="status" id="mvvm-status"></span>
         </div>
       </form>
     </div>
 
     <div class="card">
-      <h2>Записи</h2>
+      <h2>Сохранённые записи</h2>
+      <p>Список тоже является свойством ViewModel и обновляется подпиской.</p>
       <div id="mvvm-list"></div>
     </div>
   </div>
