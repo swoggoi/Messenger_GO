@@ -152,8 +152,7 @@
       return request('/chats/' + encodeURIComponent(chatID) + '/read', { method: 'POST' });
     },
     logout: function () {
-      // JWT остаётся stateless; запрос только очищает cookie для админских страниц.
-      fetch('/api/v1/auth/logout', { method: 'POST' }).catch(function () {});
+      // Текущий Go backend использует stateless JWT и не имеет endpoint отзыва токена.
       clearAuth();
       return Promise.resolve();
     }

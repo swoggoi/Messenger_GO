@@ -775,8 +775,6 @@
       if (emailInput) emailInput.value = currentUser.email || '';
       var groupInput = document.getElementById('p-group');
       if (groupInput) groupInput.value = currentUser.group_name || 'Не указана';
-      var adminLink = document.getElementById('admin-panel-link');
-      if (adminLink) adminLink.hidden = currentUser.role !== 'admin';
       var avatar = document.querySelector('.avatar.xl');
       if (avatar) avatar.textContent = initials(currentUser.name || currentUser.username);
     }

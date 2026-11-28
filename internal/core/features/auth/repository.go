@@ -56,7 +56,7 @@ func (r *Repository) CreateUser(ctx context.Context, user *domain.User, groupID 
 }
 
 const userColumns = `u.id, u.username, COALESCE(u.name, u.username), u.email, u.password_hash,
-	COALESCE(u.avatar_url, ''), COALESCE(ag.name, ''), COALESCE(u.role, 'user'), u.created_at`
+	COALESCE(u.avatar_url, ''), COALESCE(ag.name, ''), u.created_at`
 
 const userJoins = ` LEFT JOIN academic_groups ag ON ag.id = u.group_id `
 
@@ -64,7 +64,7 @@ func scanUser(row interface{ Scan(...interface{}) error }) (*domain.User, error)
 	user := &domain.User{}
 	err := row.Scan(
 		&user.ID, &user.Username, &user.Name, &user.Email,
-		&user.PasswordHash, &user.AvatarURL, &user.GroupName, &user.Role, &user.CreatedAt,
+		&user.PasswordHash, &user.AvatarURL, &user.GroupName, &user.CreatedAt,
 	)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

@@ -6,7 +6,6 @@ import (
 	"net/http"
 
 	"messenger/internal/core/domain"
-	middleware "messenger/internal/core/transport/http/middleware"
 	core_errors "messenger/internal/errors"
 )
 
@@ -70,30 +69,6 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	http.SetCookie(w, &http.Cookie{
-		Name:     middleware.TokenCookieName,
-		Value:    resp.Token,
-		Path:     "/",
-		MaxAge:   30 * 24 * 60 * 60,
-		HttpOnly: true,
-		SameSite: http.SameSiteLaxMode,
-	})
-
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(resp)
-}
-
-// Logout очищает только cookie браузера. JWT остаётся действующим до истечения,
-// серверного отзыва токенов в этом проекте нет.
-func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
-	http.SetCookie(w, &http.Cookie{
-		Name:     middleware.TokenCookieName,
-		Value:    "",
-		Path:     "/",
-		MaxAge:   -1,
-		HttpOnly: true,
-		SameSite: http.SameSiteLaxMode,
-	})
-	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(map[string]string{"status": "logged out"})
 }
